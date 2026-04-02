@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1D4ED8;
+  --color-primary-dark: #1E3A8A;
+  --color-secondary: #FDE047;
+  --color-secondary-dark: #CA8A04;
+  --color-background: #0F172A;
+  --color-surface: #1E293B;
+  --color-text: #F8FAFC;
+  --color-text-muted: #CBD5E1;
+  --color-focus: #FDE047;
+}
+
+/* Base Styles optimized for Accessibility & High Contrast */
+body {
+  @apply bg-background text-text font-sans antialiased;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Accessibility Focus Outlines */
+*:focus-visible {
+  outline: 4px solid var(--color-focus) !important;
+  outline-offset: 2px !important;
+  border-radius: 2px;
+}
+
+/* SR-only utility for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Animations */
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .7;
+  }
+}
