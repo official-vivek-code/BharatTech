@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 export default function CourseCard({ course }) {
   const { speak } = useVoice();
+  const courseId = course._id || course.id; // Support both MongoDB _id and regular id
 
   return (
     <div className="bg-surface border-2 border-slate-600 rounded-xl p-5 shadow-lg mb-6 hover:border-primary transition-colors focus-within:ring-4 focus-within:ring-focus">
@@ -15,7 +16,7 @@ export default function CourseCard({ course }) {
           {course.duration}
         </span>
         <Link
-          to={`/courses/${course.id}`}
+          to={`/courses/${courseId}`}
           onClick={() => speak(`Opening course: ${course.title}`)}
           onFocus={() => speak(`Start ${course.title}`)}
           className="bg-primary hover:bg-primary-dark active:bg-blue-900 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 focus:outline-none"
